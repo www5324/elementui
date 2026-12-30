@@ -1,0 +1,47 @@
+
+name: ElementUI Docker Deploy
+
+# 只允许手动点击触发
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    # 使用自己的 Windows 电脑执行
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      # 1. 拉取最新代码
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. 构建 Docker 镜像
+      - name: Build Docker Image
+        shell: pwsh
+        run: |
+          docker build -t elementui:latest .
+
+      # 3. 删除旧容器
+      - name: Remove Old Container
+        shell: pwsh
+        run: |
+          docker rm -f elementui
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "没有旧容器，继续部署"
+          }
+
+      # 4. 启动新容器
+      - name: Start New Container
+        shell: pwsh
+        run: |
+          docker run -d `
+            --name elementui `
+            --restart always `
+            -p 8080:80 `
+            elementui:latest
+
+      # 5. 查看部署结果
+      - name: Check Deployment
+        shell: pwsh
+        run: |
+          docker ps
