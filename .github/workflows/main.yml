@@ -17,13 +17,13 @@ jobs:
 
       # 2. 构建 Docker 镜像
       - name: Build Docker Image
-        shell: pwsh
+        shell: powershell
         run: |
           docker build -t elementui:latest .
 
       # 3. 删除旧容器
       - name: Remove Old Container
-        shell: pwsh
+        shell: powershell
         run: |
           docker rm -f elementui
           if ($LASTEXITCODE -ne 0) {
@@ -32,7 +32,7 @@ jobs:
 
       # 4. 启动新容器
       - name: Start New Container
-        shell: pwsh
+        shell: powershell
         run: |
           docker run -d `
             --name elementui `
@@ -42,6 +42,6 @@ jobs:
 
       # 5. 查看部署结果
       - name: Check Deployment
-        shell: pwsh
+        shell: powershell
         run: |
           docker ps
