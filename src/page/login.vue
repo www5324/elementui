@@ -3,7 +3,7 @@
   <div class="login">
       <div class="loginbox">       
         <form @keyup.enter="loginbtn()">
-           <h3 class="tl"><strong class="f24">欢迎！</strong>登录2</h3>
+           <h3 class="tl"><strong class="f24">欢迎！</strong>登录</h3>
             <el-input
               placeholder="请输入账户名" v-model="form.name">
             <i slot="prefix" class="icon iconfont icon-people loginwd"></i>
